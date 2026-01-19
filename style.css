@@ -1,0 +1,84 @@
+:root {
+    /* Color Palette - Bone to Dark Reddish */
+    --bg-color: #f5f5f0; 
+    --text-color: #2d1a1a;
+    --card-bg: #ffffff;
+    --accent-color: #8b0000;
+}
+
+/* Dark Mode Overrides - Applied via JS class toggle */
+body.dark-mode {
+    --bg-color: #1a0f0f;
+    --text-color: #f5f5f0;
+    --card-bg: #2d1a1a;
+    --accent-color: #ff4d4d;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    margin: 0;
+    /* Smooth transition for theme switching */
+    transition: background-color 0.4s, color 0.4s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+#theme-toggle {
+    background: none;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.emoji-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    max-width: 800px;
+}
+
+/* Attribute selector targeting elements with "card" in the class name */
+[class*="-card"] {
+    background-color: var(--card-bg);
+    border: 1px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    width: 100px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+[class*="-card"] span {
+    font-size: 2rem;
+    display: block;
+}
+
+[class*="-card"] p {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
